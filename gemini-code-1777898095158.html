@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TCAA｜退錢免煩惱</title>
+    <style>
+        /* TCAA 協會標準視覺配色 */
+        :root {
+            --tcaa-red: #B01D23;      /* 協會核心紅 */
+            --tcaa-black: #1A1A1A;    /* 專業黑 */
+            --bg-light: #F4F4F4;      /* 淺灰底 */
+            --card-white: #FFFFFF;
+            --text-main: #333333;
+            --accent-gray: #777777;
+        }
+
+        body {
+            font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--tcaa-black); /* 背景改為黑色增加高級感 */
+            background-image: linear-gradient(180deg, var(--tcaa-black) 0%, #333333 100%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px 15px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-white);
+            padding: 30px 20px;
+            border-radius: 12px; /* 協會風格較為俐落，縮小圓角 */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* 標題區塊 */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--tcaa-red);
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 1.7rem;
+            margin: 0;
+            color: var(--tcaa-black);
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 0.95rem;
+            color: var(--tcaa-red);
+            margin-top: 5px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* 表單樣式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--tcaa-black);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #CCCCCC;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.2s;
+            background-color: #FFFFFF;
+        }
+
+        input:focus {
+            border-color: var(--tcaa-red);
+            box-shadow: 0 0 0 3px rgba(176, 29, 35, 0.1);
+        }
+
+        /* 按鈕：改為協會紅 */
+        button {
+            width: 100%;
+            padding: 18px;
+            background: var(--tcaa-red);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:active {
+            background: #8e181d;
+            transform: translateY(2px);
+        }
+
+        /* 試算單結果區域 */
+        .result-card {
+            margin-top: 30px;
+            padding: 20px;
+            background: #F9F9F9;
+            border: 1px solid #EEEEEE;
+            border-left: 5px solid var(--tcaa-red); /* 左側紅條強調專業度 */
+            display: none;
+        }
+
+        .result-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--tcaa-red);
+            display: flex;
+            align-items: center;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1rem;
+            border-bottom: 1px solid #ECECEC;
+            padding-bottom: 6px;
+        }
+
+        .final-box {
+            background: var(--tcaa-black);
+            color: white;
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .final-label {
+            font-size: 0.9rem;
+            color: #CCCCCC;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .final-value {
+            font-size: 2.2rem;
+            color: #FFFFFF;
+            font-weight: 900;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--accent-gray);
+            line-height: 1.6;
+        }
+
+        .helper-text {
+            font-size: 0.8rem;
+            color: var(--accent-gray);
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TCAA｜退錢免煩惱</h1>
+        <p>專業美業退費合規計算機</p>
+    </div>
+
+    <!-- 客人姓名 -->
+    <div class="form-group">
+        <label>客人姓名</label>
+        <input type="text" id="custName" placeholder="點一下輸入客人姓名">
+    </div>
+
+    <!-- 模式選擇 -->
+    <div class="form-group">
+        <label>退費模式</label>
+        <select id="mode" onchange="switchUI()">
+            <option value="expansion">擴增模式 (買點數送點數)</option>
+            <option value="discount">折扣模式 (儲值扣款打折)</option>
+        </select>
+    </div>
+
+    <!-- 實付金額 -->
+    <div class="form-group">
+        <label>當初實際付多少錢？</label>
+        <input type="number" id="paidAmount" placeholder="客人實際拿出來的現金" inputmode="decimal">
+    </div>
+
+    <!-- 擴增模式專用欄位 -->
+    <div id="pointsArea" class="form-group">
+        <label>最後換到多少點？</label>
+        <input type="number" id="totalPoints" placeholder="例如1萬換1.2萬點，填12000" inputmode="decimal">
+    </div>
+
+    <!-- 折扣模式專用欄位 (VIP 門檻金) -->
+    <div id="vipArea" class="form-group" style="display:none;">
+        <label>VIP 資格保留金 (或開卡費)</label>
+        <input type="number" id="vipFee" value="2000" inputmode="decimal">
+        <div class="helper-text">* 此為保障折扣資格之金額 (如 8000+2000 戰術)</div>
+    </div>
+
+    <!-- 已消費值 -->
+    <div class="form-group">
+        <label id="usedLabel">已經用了多少點？</label>
+        <input type="number" id="usedValue" placeholder="輸入帳上已扣掉的數值" inputmode="decimal">
+    </div>
+
+    <!-- 贈品扣除 -->
+    <div class="form-group">
+        <label>贈品要扣多少錢？</label>
+        <input type="number" id="giftValue" value="0" inputmode="decimal">
+        <div class="helper-text">* 若贈品已拆封，依原價扣除</div>
+    </div>
+
+    <button onclick="calculateRefund()">產生定型化契約試算明細</button>
+
+    <!-- 結果區 -->
+    <div id="resultCard" class="result-card">
+        <div class="result-title">定型化契約退費試算明細</div>
+        
+        <div class="result-item">
+            <span>客戶姓名</span>
+            <span id="resName" style="font-weight: bold;">-</span>
+        </div>
+        
+        <div id="resVipRow" class="result-item" style="display:none; color: var(--tcaa-red); font-weight: bold;">
+            <span>VIP 資格保留金</span>
+            <span id="resVip">-</span>
+        </div>
+
+        <div class="result-item">
+            <span>剩餘服務殘值</span>
+            <span id="resRemain">-</span>
+        </div>
+        
+        <div class="result-item">
+            <span>已領用贈品/規費扣除</span>
+            <span id="resGift">-</span>
+        </div>
+        
+        <div class="result-item">
+            <span>法定行政手續費 (10%)</span>
+            <span id="resFee">-</span>
+        </div>
+
+        <div class="final-box">
+            <span class="final-label">最終應退還總金額</span>
+            <div class="final-value">NT$ <span id="resFinal">0</span></div>
+        </div>
+
+        <div style="font-size: 0.75rem; color: #666666; text-align: center; margin-top: 15px; line-height: 1.5;">
+            本試算依據《美容定型化契約應記載及不得記載事項》計算。<br>
+            已消費服務內容已依合約約定之優惠價格結算。
+        </div>
+    </div>
+
+    <div class="footer">
+        本工具由 TCAA 協會提供會員公益使用<br>
+        致力於落實誠信原則，保障美業勞資雙方權益
+    </div>
+</div>
+
+<script>
+    function switchUI() {
+        const mode = document.getElementById('mode').value;
+        const pointsArea = document.getElementById('pointsArea');
+        const vipArea = document.getElementById('vipArea');
+        const usedLabel = document.getElementById('usedLabel');
+        
+        if (mode === 'expansion') {
+            pointsArea.style.display = 'block';
+            vipArea.style.display = 'none';
+            usedLabel.innerText = '已經用了多少點？';
+        } else {
+            pointsArea.style.display = 'none';
+            vipArea.style.display = 'block';
+            usedLabel.innerText = '實際已經消費多少錢？';
+        }
+    }
+
+    function calculateRefund() {
+        const name = document.getElementById('custName').value || "現場客人";
+        const mode = document.getElementById('mode').value;
+        const paid = parseFloat(document.getElementById('paidAmount').value) || 0;
+        const used = parseFloat(document.getElementById('usedValue').value) || 0;
+        const gift = parseFloat(document.getElementById('giftValue').value) || 0;
+
+        let remainingValue = 0;
+        let vipVal = 0;
+
+        if (mode === 'expansion') {
+            const totalPoints = parseFloat(document.getElementById('totalPoints').value) || 0;
+            if (totalPoints <= 0) {
+                alert("請填寫「最後換到多少點」");
+                return;
+            }
+            remainingValue = (totalPoints - used) * (paid / totalPoints);
+            document.getElementById('resVipRow').style.display = 'none';
+        } else {
+            vipVal = parseFloat(document.getElementById('vipFee').value) || 0;
+            const poolValue = Math.max(0, (paid - vipVal) - used);
+            remainingValue = poolValue + vipVal;
+
+            document.getElementById('resVipRow').style.display = 'flex';
+            document.getElementById('resVip').innerText = "NT$ " + vipVal.toLocaleString();
+        }
+
+        if (remainingValue < 0) remainingValue = 0;
+
+        const afterGift = Math.max(0, remainingValue - gift);
+        const fee = afterGift * 0.1;
+        const finalRefund = Math.floor(afterGift - fee);
+
+        document.getElementById('resultCard').style.display = 'block';
+        document.getElementById('resName').innerText = name;
+        document.getElementById('resRemain').innerText = "NT$ " + Math.round(remainingValue).toLocaleString();
+        document.getElementById('resGift').innerText = "NT$ " + gift.toLocaleString();
+        document.getElementById('resFee').innerText = "NT$ " + Math.round(fee).toLocaleString();
+        document.getElementById('resFinal').innerText = finalRefund.toLocaleString();
+
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
